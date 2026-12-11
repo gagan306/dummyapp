@@ -14,9 +14,9 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - run: dotnet restore
-      - run: dotnet build --no-restore -c Release
-      - run: dotnet test --no-build -c Release
+      - run: dotnet restore DummyApp.slnx
+      - run: dotnet build DummyApp.slnx --no-restore -c Release
+      - run: dotnet test DummyApp.slnx --no-build --no-restore -c Release
 
   cd:
     needs: ci
@@ -36,4 +36,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/${{ github.repository }}:latest
+          tags: ghcr.io/gagan306/dummyapp:latest
